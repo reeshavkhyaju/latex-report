@@ -1,0 +1,27 @@
+\chapter{Requirement Analysis}
+
+\section{Software Requirement}
+The software requirements for the prepared online voting system include:
+\begin{enumerate}
+    \item \textbf{Node.js} – Backend runtime environment for server-side development.
+    \item \textbf{Next.js} – Frontend framework for server-side rendering and React-based UI.
+    \item \textbf{TypeScript} – Programming language for type-safe development.
+    \item \textbf{PostgreSQL} – Relational database for secure and ACID-compliant storage.
+    \item \textbf{Auth0 / Firebase} – Authentication and identity management services.
+    \item \textbf{Visual Studio Code} – Code editor for development.
+    \item \textbf{Git / GitLab} – Version control and code repository management.
+    \item \textbf{Postman} – API testing and debugging tool.
+\end{enumerate}
+
+\section{Functional Requirement}
+The system must satisfy the following functional requirements for both Admin and Voter roles:
+\begin{enumerate}
+    \item \textbf{Authentication:} Secure login for students via Auth0 or Firebase.
+    \item \textbf{Event Creation:} Admin can create and configure new voting events.
+    \item \textbf{Candidate Application:} Voters can apply to become candidates for a specific event.
+    \item \textbf{Approval Workflow:} Admin can accept or deny candidate applications.
+    \item \textbf{Voting Control:} Admin manages the Start, Stop, and Publish phases of the election.
+    \item \textbf{Secure Voting:} Voters can cast a single, non-repeatable vote per event.
+    \item \textbf{Data Integrity:} Ensuring all transactions are ACID-compliant via PostgreSQL.
+    \item \textbf{Transparency:} Results are published and made visible to all users upon Admin approval.
+\end{enumerate}

@@ -1,0 +1,11 @@
+\chapter{Feasibility Study}
+\section{Technical Feasibility}
+The project is highly feasible due to the selection of a robust and compatible technology stack designed for high-concurrency applications.
+\begin{itemize}
+    \item \textbf{High-Performance Frontend:} \textbf{Next.js} and \textbf{TypeScript} allow for the creation of a type-safe, responsive interface. This ensures that the Admin can manage events and candidate applications with zero lag, while students experience fast load times during high-traffic voting periods.
+    \item \textbf{Asynchronous Backend:} \textbf{Node.js} provides the necessary performance for real-time processing of votes and candidacy applications. Its ability to handle many simultaneous connections makes it ideal for a university-wide election.
+    \item \textbf{Reliable Storage:} \textbf{PostgreSQL} ensures that all election data, from candidate bios to final vote counts, is stored with ACID-compliant integrity. This prevents data corruption during the critical "Admin Stop/Publish" phase.
+    \item \textbf{Identity Management:} By leveraging \textbf{Auth0} or \textbf{Firebase}, the system implements industry-standard security protocols. This ensures that only verified students can apply for candidacy or vote, effectively eliminating the risk of fraudulent entries.
+\end{itemize}
+Given that these technologies are well-documented and widely adopted in the industry, the development and deployment of the system are practical and low-risk.
+

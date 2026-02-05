@@ -1,0 +1,44 @@
+\chapter{System Design and Architecture}
+
+\section{Use Case Diagram}
+The Use Case Diagram defines the interactions between the two primary actors: the Admin and the Voter. The Admin manages the election lifecycle, while the Voter participates by applying for candidacy and casting votes.
+
+% Note: Upload your diagram image as 'usecase.png' to Overleaf
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{img/use case.png}
+    \caption{Use Case Diagram of the Online Voting System}
+\end{figure}
+
+\section{System Block Diagram}
+The system architecture follows a 3-tier model consisting of the Frontend (Next.js), the Backend (Node.js), and the Database (PostgreSQL).
+
+\begin{itemize}
+    \item \textbf{Frontend:} Built with \textbf{Next.js} and \textbf{TypeScript} for a secure and responsive user experience.
+    \item \textbf{Backend:} Developed with \textbf{Node.js} to handle the logic for event creation, candidate approval, and real-time vote processing.
+    \item \textbf{Database:} A \textbf{PostgreSQL} instance that stores all election-related data with ACID compliance to ensure transparency and security.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/online.png}
+    \caption{System Block Diagram}
+\end{figure}
+
+
+\section{ER Diagram}
+    The Entity-Relationship (ER) Diagram of the Online Voting System represents the key entities, their attributes, and the relationships that ensure secure and efficient election management. The User entity serves as the base for authentication and stores common information for both Admins and Voters, including user ID, email, name, password, and role.
+    \newline
+    \newline
+    The Election Event entity acts as the central logic unit, managing the details of each election, such as title, description, start and end times, application deadlines, and current status (Draft, Open, Closed, Published). The Admin is responsible for managing one or many elections, ensuring control over the election lifecycle.
+    \newline
+    \newline 
+    The Candidate entity links Users and Election Events. A voter can apply to be a candidate in multiple elections, while each election can have multiple candidates. Each candidate record includes a manifesto and status (Pending, Approved, or Rejected), reflecting the Admin approval workflow.
+    \newline
+    \newline
+    The Vote entity ensures the security and integrity of the election process. Each vote links a voter to a specific candidate in a particular election and records the timestamp. A unique constraint on \texttt{(user\_id, event\_id)} enforces the ``one-voter-one-vote'' rule, guaranteeing fairness.
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.8\textwidth]{img/er_diagram.png}
+        \caption{ER Diagram}
+    \end{figure}
